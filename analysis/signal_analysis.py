@@ -3,7 +3,7 @@ Signal analysis and visualization for synthetic underwater acoustic signals.
 
 This script generates:
 - Static time-domain and frequency-domain plots
-- An animated MP4 showing signal + envelope evolution
+- An animated GIF showing signal + envelope evolution
 
 Run via:
     python analysis/signal_analysis.py
@@ -79,7 +79,12 @@ ax.set_ylim(1.1 * signal.min(), 1.1 * signal.max())
 ax.set_title("Synthetic Sonar Signal – Temporal Evolution")
 ax.set_xlabel("Time [s]")
 ax.set_ylabel("Amplitude")
-ax.legend()
+ax.legend(
+    loc="center left",
+    bbox_to_anchor=(1.02, 0.5),
+    frameon=False
+)
+plt.tight_layout()
 ax.grid(True)
 
 def init():
